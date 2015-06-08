@@ -4,3 +4,4 @@
 * [Unwrapping multiple optionals](http://www.objc.io/blog/2015/02/02/functional-snippet-18-unwrapping-multiple-optionals/)
     * `if let email = getEmail(), pw = getPw() {`
 * [Composition (protocols) > Inheritance](https://developer.apple.com/swift/blog/?id=19)
+* [ ] - review Swift 1.2 -> 2 changes

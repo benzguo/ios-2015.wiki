@@ -5,3 +5,5 @@
     * `if let email = getEmail(), pw = getPw() {`
 * [Composition (protocols) > Inheritance](https://developer.apple.com/swift/blog/?id=19)
 * [ ] - review Swift 1.2 -> 2 changes
+    * map/filter/fold changes?
+ 

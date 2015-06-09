@@ -12,6 +12,8 @@
     * `guard let location = person["location"] else {`
     * `guard` always has `else`
 * a unit test target can access any internal entity if you mark the import declaration for a product module with the @testable attribute
+* optional pattern is useful for iterating across an array
+    * `for case let number? in arrayOfOptionalInts {`
 
 #### Error handling
 ```swift

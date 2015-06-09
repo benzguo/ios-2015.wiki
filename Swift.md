@@ -1,20 +1,22 @@
-* Mark classes `final` where possible
-    * `private` declaration allows compiler to infer `final` keyword
+#### Style
+* Use `final` where possible
+    * a `private` declaration allows the compiler to infer the `final` keyword
     * Use `-whole-module-optimization` to infer `final` on `internal` declarations
     * [Increasing Performance by Reducing Dynamic Dispatch ](https://developer.apple.com/swift/blog/?id=27)
 * Prefer immutability
 * Prefer constants over variables
 * Prefer value types over reference types
+    * [Composition > Inheritance](https://developer.apple.com/swift/blog/?id=19)
+* use `guard` instead of `if` to transfer control out of scope if a condition is not met.
+    * `guard let location = person["location"] else {`
+
+#### Misc Notes
 * [Unwrapping multiple optionals](http://www.objc.io/blog/2015/02/02/functional-snippet-18-unwrapping-multiple-optionals/)
     * `if let email = getEmail(), pw = getPw() {`
-* [Composition (protocols) > Inheritance](https://developer.apple.com/swift/blog/?id=19)
 * A `defer` statement defers execution until the current scope is exited. Deferred actions are executed in reverse order of how they are specified.
 * Availability condition
     * `if #available(iOS 8.2, OSX 10.10.3, *)`
     * `*` arg indicates that on any other platform, guarded code uses min. deployment target
-* use `guard` instead of `if` to transfer control out of scope if a condition is not met.
-    * `guard let location = person["location"] else {`
-    * `guard` always has `else`
 * use the `@testable` attribute in import declarations to allow the unit test target to access any internal entity
 * the optional pattern is useful for iterating across an array of optionals.
     * `for case let number? in arrayOfOptionalInts {`

@@ -5,4 +5,18 @@
     * `if let email = getEmail(), pw = getPw() {`
 * [Composition (protocols) > Inheritance](https://developer.apple.com/swift/blog/?id=19)
 * [Github's Swift style guide](https://github.com/github/swift-style-guide)
+
+
+### Error handling
+```swift
+func vend(itemNamed name: String) throws { ... }
+
+do {
+    try vend(itemNamed: "Candy Bar")
+} catch VendingMachineError.InvalidSelection {
+    print("Invalid Selection.")
+} catch VendingMachineError.OutOfStock {
+    print("Out of Stock.")
+}
+```
  

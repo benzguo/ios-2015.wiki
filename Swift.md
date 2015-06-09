@@ -5,9 +5,9 @@
     * `if let email = getEmail(), pw = getPw() {`
 * [Composition (protocols) > Inheritance](https://developer.apple.com/swift/blog/?id=19)
 * [Github's Swift style guide](https://github.com/github/swift-style-guide)
+* A `defer` statement defers execution until the current scope is exited. Deferred actions are executed in reverse order of how they are specified
 
-
-### Error handling
+#### Error handling
 ```swift
 func vend(itemNamed name: String) throws { ... }
 
@@ -19,4 +19,5 @@ do {
     print("Out of Stock.")
 }
 ```
+* `try!` disables error propagation
  

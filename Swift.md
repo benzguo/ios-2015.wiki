@@ -23,9 +23,10 @@ do {
 } catch VendingMachineError.OutOfStock {
     print("Out of Stock.")
 }
+```
+* `try!` disables error propagation
 
 #### Links
 * [Github's Swift style guide](https://github.com/github/swift-style-guide)
-```
-* `try!` disables error propagation
+
  

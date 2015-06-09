@@ -1,8 +1,10 @@
-* [Always prefer `final`](https://developer.apple.com/swift/blog/?id=27)
+* Mark classes `final` where possible
     * `private` declaration allows compiler to infer `final` keyword
     * Use `-whole-module-optimization` to infer `final` on `internal` declarations
-* Always prefer immutability
-* Always prefer value types
+    * [Increasing Performance by Reducing Dynamic Dispatch ](https://developer.apple.com/swift/blog/?id=27)
+* Prefer immutability where possible
+* Prefer constants over variables
+* Prefer value types over reference types
 * [Unwrapping multiple optionals](http://www.objc.io/blog/2015/02/02/functional-snippet-18-unwrapping-multiple-optionals/)
     * `if let email = getEmail(), pw = getPw() {`
 * [Composition (protocols) > Inheritance](https://developer.apple.com/swift/blog/?id=19)
@@ -13,8 +15,8 @@
 * use `guard` instead of `if` to transfer control out of scope if a condition is not met.
     * `guard let location = person["location"] else {`
     * `guard` always has `else`
-* a unit test target can access any internal entity if you mark the import declaration for a product module with the @testable attribute.
-* optional pattern is useful for iterating across an array.
+* use the `@testable` attribute in import declarations to allow the unit test target to access any internal entity
+* the optional pattern is useful for iterating across an array of optionals.
     * `for case let number? in arrayOfOptionalInts {`
 * use `class` instead of `static` to define an overrideable type property.
     * `class var overrideableComputedTypeProperty: Int {`

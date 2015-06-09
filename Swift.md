@@ -9,7 +9,7 @@
 * Availability condition
     * `if #available(iOS 8.2, OSX 10.10.3, *)`
     * `*` arg indicates that on any other platform, guarded code uses min. deployment target
-* use `guard` instead of `if` for early exit / throwing exceptions
+* use `guard` instead of `if` to transfer control out of scope if a condition is not met
     * `guard let location = person["location"] else {`
     * `guard` always has `else`
 

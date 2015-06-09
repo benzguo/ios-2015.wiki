@@ -1,7 +1,8 @@
-* Prefer immutability and value types
-* [Always use `final`](https://developer.apple.com/swift/blog/?id=27)
+* [Always prefer `final`](https://developer.apple.com/swift/blog/?id=27)
     * `private` declaration allows compiler to infer `final` keyword
     * Use `-whole-module-optimization` to infer `final` on `internal` declarations
+* Always prefer immutability
+* Always prefer value types
 * [Unwrapping multiple optionals](http://www.objc.io/blog/2015/02/02/functional-snippet-18-unwrapping-multiple-optionals/)
     * `if let email = getEmail(), pw = getPw() {`
 * [Composition (protocols) > Inheritance](https://developer.apple.com/swift/blog/?id=19)

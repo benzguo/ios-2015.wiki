@@ -4,7 +4,7 @@
 * [Unwrapping multiple optionals](http://www.objc.io/blog/2015/02/02/functional-snippet-18-unwrapping-multiple-optionals/)
     * `if let email = getEmail(), pw = getPw() {`
 * [Composition (protocols) > Inheritance](https://developer.apple.com/swift/blog/?id=19)
-* A `defer` statement defers execution until the current scope is exited. Deferred actions are executed in reverse order of how they are specified
+* A `defer` statement defers execution until the current scope is exited. Deferred actions are executed in reverse order of how they are specified.
 * Availability condition
     * `if #available(iOS 8.2, OSX 10.10.3, *)`
     * `*` arg indicates that on any other platform, guarded code uses min. deployment target

@@ -17,6 +17,10 @@
 * use `class` instead of `static` to define an overrideable type property.
     * `class var overrideableComputedTypeProperty: Int {`
 * variable type properties can be used to track state across all instances
+* `@noescape` guarantees a parameter won't outlive the lifetime of a call
+* use `@warn_unused_result` to provide a warning message about incorrect usage of a nonmutating method that has a mutating counterpart.
+
+Excerpt From: Apple Inc. “The Swift Programming Language (Swift 2 Prerelease).” iBooks. https://itun.es/us/k5SW7.l
 
 #### Error handling
 ```swift
@@ -44,6 +48,19 @@ gameLoop: while square != finalSquare {
         square += board[square]
     }
 }
+```
+
+#### @autoclosure
+* An autoclosure function captures an implicit closure over the specified expression, instead of the expression itself.
+
+```swift
+func simpleAssert(@autoclosure condition: Void -> Bool, _ message: String) {
+    if !condition() {
+        print(message)
+    }
+}
+let testNumber = 5
+simpleAssert(testNumber % 2 == 0, "testNumber isn't an even number.")
 ```
 
 #### Links

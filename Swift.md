@@ -6,6 +6,12 @@
 * [Composition (protocols) > Inheritance](https://developer.apple.com/swift/blog/?id=19)
 * A `defer` statement defers execution until the current scope is exited. Deferred actions are executed in reverse order of how they are specified
 * [Github's Swift style guide](https://github.com/github/swift-style-guide)
+* Availability condition
+    * `if #available(iOS 8.2, OSX 10.10.3, *)`
+    * `*` arg indicates that on any other platform, guarded code uses min. deployment target
+* use `guard` instead of `if` for early exit / throwing exceptions
+    * `guard let location = person["location"] else {`
+    * `guard` always has `else`
 
 #### Error handling
 ```swift

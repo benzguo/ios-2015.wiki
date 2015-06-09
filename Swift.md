@@ -20,8 +20,6 @@
 * `@noescape` guarantees a parameter won't outlive the lifetime of a call
 * use `@warn_unused_result` to provide a warning message about incorrect usage of a nonmutating method that has a mutating counterpart.
 
-Excerpt From: Apple Inc. “The Swift Programming Language (Swift 2 Prerelease).” iBooks. https://itun.es/us/k5SW7.l
-
 #### Error handling
 ```swift
 func vend(itemNamed name: String) throws { ... }
@@ -61,6 +59,20 @@ func simpleAssert(@autoclosure condition: Void -> Bool, _ message: String) {
 }
 let testNumber = 5
 simpleAssert(testNumber % 2 == 0, "testNumber isn't an even number.")
+```
+
+#### Capture lists
+Define a capture list to resolve a strong reference cycle between a closure and a class instance.
+```
+lazy var someClosure: (Int, String) -> String = {
+    [unowned self, weak delegate = self.delegate!] (index: Int, stringToProcess: String) -> String in
+    // closure body goes here
+}
+
+lazy var someOtherClosure: Void -> String = {
+    [unowned self, weak delegate = self.delegate!] in
+    // closure body goes here
+}
 ```
 
 #### Links

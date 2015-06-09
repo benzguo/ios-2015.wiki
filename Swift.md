@@ -2,7 +2,7 @@
     * `private` declaration allows compiler to infer `final` keyword
     * Use `-whole-module-optimization` to infer `final` on `internal` declarations
     * [Increasing Performance by Reducing Dynamic Dispatch ](https://developer.apple.com/swift/blog/?id=27)
-* Prefer immutability where possible
+* Prefer immutability
 * Prefer constants over variables
 * Prefer value types over reference types
 * [Unwrapping multiple optionals](http://www.objc.io/blog/2015/02/02/functional-snippet-18-unwrapping-multiple-optionals/)

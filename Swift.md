@@ -26,7 +26,7 @@
 * `@noescape` guarantees a parameter won't outlive the lifetime of a call
 * use `@warn_unused_result` to provide a warning message about incorrect usage of a nonmutating method that has a mutating counterpart.
 
-#### Error handling
+#### Error Handling
 * `throws`, `do-catch`, `try`, `try!`
 ```swift
 func vend(itemNamed name: String) throws { ... }
@@ -78,7 +78,7 @@ simpleAssert(testNumber % 2 == 0, "testNumber isn't an even number.")
 * `weak` references are optional. ARC will set a `weak` reference to nil when the instance it references is deallocated.
 * `unowned` references are non-optional. Accessing an unowned reference after the instance it references is deallocated will trigger a runtime error.
 
-#### Capture lists
+#### Capture Lists
 Define a capture list to resolve a strong reference cycle between a closure and a class instance.
 ```swift
 lazy var someClosure: (Int, String) -> String = {

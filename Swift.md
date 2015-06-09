@@ -33,7 +33,7 @@ do {
 * `try!` disables error propagation
 
 #### Labeled Statements
-```
+```swift
 gameLoop: while square != finalSquare {
     switch square + diceRoll {
     case finalSquare:

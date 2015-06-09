@@ -22,6 +22,7 @@
 * use `@warn_unused_result` to provide a warning message about incorrect usage of a nonmutating method that has a mutating counterpart.
 
 #### Error handling
+* `throws`, `do-catch`, `try`, `try!`
 ```swift
 func vend(itemNamed name: String) throws { ... }
 
@@ -33,7 +34,13 @@ do {
     print("Out of Stock.")
 }
 ```
-* `try!` disables error propagation
+* `try!` disables error propagation – use only if you're sure that something won't throw.
+* `rethrows` indicates a function only throws an error if one of its function parameters throws an error
+```swift
+func functionWithCallback(callback: () throws -> Int) rethrows {
+    try callback()
+}
+```
 
 #### Labeled Statements
 ```swift
@@ -61,6 +68,10 @@ func simpleAssert(@autoclosure condition: Void -> Bool, _ message: String) {
 let testNumber = 5
 simpleAssert(testNumber % 2 == 0, "testNumber isn't an even number.")
 ```
+
+#### `weak` vs `unowned`
+* `weak` references are optional. ARC will set a `weak` reference to nil when the instance it references is deallocated.
+* `unowned` references are non-optional. Accessing an unowned reference after the instance it references is deallocated will trigger a runtime error.
 
 #### Capture lists
 Define a capture list to resolve a strong reference cycle between a closure and a class instance.

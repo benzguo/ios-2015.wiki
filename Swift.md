@@ -1,3 +1,4 @@
+* Prefer immutability and value types
 * [Always use `final`](https://developer.apple.com/swift/blog/?id=27)
     * `private` declaration allows compiler to infer `final` keyword
     * Use `-whole-module-optimization` to infer `final` on `internal` declarations
@@ -63,7 +64,7 @@ simpleAssert(testNumber % 2 == 0, "testNumber isn't an even number.")
 
 #### Capture lists
 Define a capture list to resolve a strong reference cycle between a closure and a class instance.
-```
+```swift
 lazy var someClosure: (Int, String) -> String = {
     [unowned self, weak delegate = self.delegate!] (index: Int, stringToProcess: String) -> String in
     // closure body goes here

@@ -11,6 +11,7 @@
 * use `guard` instead of `if` to transfer control out of scope if a condition is not met
     * `guard let location = person["location"] else {`
     * `guard` always has `else`
+* a unit test target can access any internal entity if you mark the import declaration for a product module with the @testable attribute
 
 #### Error handling
 ```swift

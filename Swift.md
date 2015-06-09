@@ -32,6 +32,20 @@ do {
 ```
 * `try!` disables error propagation
 
+#### Labeled Statements
+```
+gameLoop: while square != finalSquare {
+    switch square + diceRoll {
+    case finalSquare:
+        break gameLoop
+    case let newSquare where newSquare > finalSquare:
+        continue gameLoop
+    default:
+        square += board[square]
+    }
+}
+```
+
 #### Links
 * [Github's Swift style guide](https://github.com/github/swift-style-guide)
 

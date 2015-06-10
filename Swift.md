@@ -25,6 +25,7 @@
 * variable type properties can be used to track state across all instances
 * `@noescape` guarantees a parameter won't outlive the lifetime of a call
 * use `@warn_unused_result` to provide a warning message about incorrect usage of a nonmutating method that has a mutating counterpart.
+* use `@objc` to expose to objective c
 
 #### Error Handling
 * `throws`, `do-catch`, `try`, `try!`

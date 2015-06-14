@@ -95,5 +95,6 @@ lazy var someOtherClosure: Void -> String = {
 
 #### Links
 * [Github's Swift style guide](https://github.com/github/swift-style-guide)
+* [Swift 2 Error Handling](http://www.sunsetlakesoftware.com/2015/06/12/swift-2-error-handling-practice)
 
  

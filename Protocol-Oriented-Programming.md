@@ -7,14 +7,15 @@ Both types and classes provide:
 - Customization points and reuse
 
 Classes are bad:
-1. Implicit sharing
-2. Class inheritance is too intrusive
+- Implicit sharing
+- Class inheritance is too intrusive
     - single inheritance weight gain
     - no retroactive modeling (need superclass first)
     - superclass may have stored properties (initialization burden)
     - don't break superclass invariants!
     - know what/how to override (and when not to)
-3. Lost type relationships
+- Lost type relationships
+
 
 - "Swift is a protocol-oriented programming language"
 - "Start with a protocol"

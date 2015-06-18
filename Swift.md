@@ -3,7 +3,8 @@
     * a `private` declaration allows the compiler to infer the `final` keyword
     * Use `-whole-module-optimization` to infer `final` on `internal` declarations
     * [Increasing Performance by Reducing Dynamic Dispatch ](https://developer.apple.com/swift/blog/?id=27)
-* Make all value types equatable
+* Value types should always implement `Equatable`
+    * Reflexive, Symmetric, and Transitive
 * Prefer immutability
 * Prefer constants over variables
 * Prefer value types over reference types
@@ -98,4 +99,3 @@ lazy var someOtherClosure: Void -> String = {
 * [Github's Swift style guide](https://github.com/github/swift-style-guide)
 * [Swift 2 Error Handling](http://www.sunsetlakesoftware.com/2015/06/12/swift-2-error-handling-practice)
 * [Protocol-Oriented Programming](Protocol Oriented Programming)
-* [Value Types](Value Types)

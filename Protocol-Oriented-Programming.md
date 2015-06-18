@@ -23,9 +23,9 @@ Classes are bad:
 #### Self requirements
 - Protocol with self requirement means homogeneous, static dispatch       
 
+#### Testing
 - Protocols and generics are better than mocks for testing
     - mocks are inherently fragile and don't play well with static type system
-- Protocol requirements create customization points
 
 #### Protocol Extensions
 ```Swift

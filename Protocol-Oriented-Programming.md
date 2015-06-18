@@ -16,9 +16,9 @@ Classes are bad:
     - know what/how to override (and when not to)
 - Lost type relationships
 
+"Swift is a protocol-oriented programming language"
 
-- "Swift is a protocol-oriented programming language"
-- "Start with a protocol"
+"Start with a protocol"
 
 #### Self requirements
 - Protocol with self requirement means homogeneous, static dispatch       

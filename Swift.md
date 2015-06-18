@@ -3,6 +3,7 @@
     * a `private` declaration allows the compiler to infer the `final` keyword
     * Use `-whole-module-optimization` to infer `final` on `internal` declarations
     * [Increasing Performance by Reducing Dynamic Dispatch ](https://developer.apple.com/swift/blog/?id=27)
+* Make all value types equatable
 * Prefer immutability
 * Prefer constants over variables
 * Prefer value types over reference types

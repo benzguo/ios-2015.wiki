@@ -32,4 +32,11 @@
 #### Why is Swift faster than Objective-C?
 * Compiler can't eliminate dynamic dispatch of obj_msgSend
 
+#### Instruments
+* View -> Snap track to fit
+* Extended Detail View (right icon in right bar) -> Heaviest Stack Trace
+    * black symbols are your code
+    * look for a jump in time, click on it
+    * click arrow on right in row to drill down
+    * after jumping to code in instruments, can see disassembly view
 

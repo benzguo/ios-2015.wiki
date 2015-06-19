@@ -15,6 +15,64 @@
   * Compiler enforces uniqueness of enum cases
   * Allows APIs to be non-failable
   * Refer to examples in [WWDC15 Session 409](Swift in Practice)
+* Use protocol extensions instead of generic global functions
+```
+func countIf<T: CollectionType>(collection: T,
+                                match: T.Generator.Element -> Bool) -> Int {
+   ...
+}
+
+extension CollectionType {
+  func countIf(match: Element -> Bool) -> Int {
+    ...
+  }
+}
+```
+* Use `if case` to pattern match a single case
+```swift
+switch bar() {
+case .MyEnumCase(let value) = bar() where value != 42:
+  doThing(value)
+
+default: break
+}
+
+if case .MyEnumCase(let value) = bar() where value != 42 {
+  doThing(value)
+}
+```
+* Use filtering and pattern matching in `for...in` loops
+```
+for value in mySequence {
+  if value != "" {
+    doThing(value)
+  }
+}
+
+for value in mySequence where value != "" {
+  doThing(value)
+}
+
+for case .MyEnumCase(let value) in enumValues {
+  doThing(value)
+}
+```
+* Use `defer` to guarantee something will be executed no matter how current scope is exited
+```swift
+func processSale(json: AnyObject) throws {
+  delegate?.didBeginReadingSale()
+  defer { delegate?.didEndReadingSale() }
+
+  guard let buyerJSON = json["buyer"] as? NSDictionary {
+    throw DataError.MissingBuyer
+  }
+  let buyer = try processPerson(buyerJSON)
+  guard let price = json["price"] as? Int {
+    throw DataError.MissingPrice
+  }
+  return Sale(buyer, price)
+}
+```
 * Enable Whole Module Optimization 
   * Increases visibility from single files to whole modules
   * Compiler can infer `final` on `internal` declarations
@@ -107,7 +165,3 @@ lazy var someOtherClosure: Void -> String = {
 * [Github: Swift style guide](https://github.com/github/swift-style-guide)
 * [Apple Swift blog: Composition > Inheritance](https://developer.apple.com/swift/blog/?id=19)
 * [Sunset Lake: Swift 2 Error Handling](http://www.sunsetlakesoftware.com/2015/06/12/swift-2-error-handling-practice)
-* [WWDC notes: Protocol-Oriented Programming](Protocol Oriented Programming)
-* [WWDC notes: Value Types](Value Types)
-* [WWDC notes: Optimizing Swift Performance](Optimizing Swift Performance)
-* [WWDC notes: Swift in Practice](Swift in Practice)

@@ -1,13 +1,14 @@
 #### Style
 * Use `final` where possible
+    * allows compiler to eliminate dynamic dispatch
     * a `private` declaration allows the compiler to infer the `final` keyword
-    * Use `-whole-module-optimization` to infer `final` on `internal` declarations
-    * [Increasing Performance by Reducing Dynamic Dispatch ](https://developer.apple.com/swift/blog/?id=27)
-* Value types should always implement `Equatable`
-    * Reflexive, Symmetric, and Transitive
-* Prefer immutability
-* Prefer constants over variables
+* Enable Whole Module Optimization 
+    * Increases visibility from single files to whole modules
+    * Compiler can infer `final` on `internal` declarations
+        * [Increasing Performance by Reducing Dynamic Dispatch ](https://developer.apple.com/swift/blog/?id=27)
+* Prefer constants over variables where possible
 * Prefer value types over reference types
+    * Value types should always implement `Equatable`
     * [Composition > Inheritance](https://developer.apple.com/swift/blog/?id=19)
 * use `guard` instead of `if` to transfer control out of scope if a condition is not met.
     * `guard let location = person["location"] else {`

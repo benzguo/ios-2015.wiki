@@ -100,3 +100,5 @@ lazy var someOtherClosure: Void -> String = {
 * [Github's Swift style guide](https://github.com/github/swift-style-guide)
 * [Swift 2 Error Handling](http://www.sunsetlakesoftware.com/2015/06/12/swift-2-error-handling-practice)
 * [Protocol-Oriented Programming](Protocol Oriented Programming)
+* [Value Types](Value Types)
+* [Optimizing Swift Performance](Optimizing Swift Performance)

@@ -38,4 +38,4 @@
 * Click record on bottom left
 * Xcode turns application events into source code
 * UI assertions
-  * `XCTAssert(app.images["SciFi"].exists)
+  * `XCTAssert(app.images["SciFi"].exists)`

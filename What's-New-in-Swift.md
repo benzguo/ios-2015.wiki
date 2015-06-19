@@ -87,3 +87,68 @@ if case .MyEnumCase(let value) = bar() where value != 42 {
 * `x?` pattern for optionals
 * improved exhaustiveness checker
 * "Unreachable case" warning
+
+#### Protocol extensions -> Methodification
+* filter and map are in extensions
+
+#### Error Handling
+##### Kinds of errors
+* `Init(someString)` can fail -> optional results
+* Logic errors (assertions, overflows, NSException, etc)
+* Detailed, recoverable errors
+  * file not found
+  * network failure
+  * user cancellation
+
+##### Example
+* Errors are bounded (by default, functions can't throw)
+* propagate errors with `throws`
+* handle errors with `do-catch`
+```swift
+func preflight() -> Bool {
+  do {
+    try url.checkResourceIsReachable()
+    resetState()
+    return true
+  } catch NSURLError.FileDoesNotExist {
+    return true
+  } catch let error {
+    return false
+  }
+}
+```
+* Use `try!` to trap on error (equivalent to using `fatalError()`)
+
+##### `ErrorType` protocol
+* Use `defer` to guarantee something will be executed no matter how current scope is exited
+```swift
+func processPerson(json: AnyObject) throws -> Person {
+  guard let name = json["name"] as? String {
+    throw DataError.MissingName
+  }
+  guard let year = json["year"] as? String {
+    throw DataError.MissingYear
+  }
+  return Person(name, year)
+}
+
+func processSale(json: AnyObject) throws {
+  delegate?.didBeginReadingSale()
+  defer { delegate?.didEndReadingSale() }
+
+  guard let buyerJSON = json["buyer"] as? NSDictionary {
+    throw DataError.MissingBuyer
+  }
+  let buyer = try processPerson(buyerJSON)
+  guard let price = json["price"] as? Int {
+    throw DataError.MissingPrice
+  }
+  return Sale(buyer, price)
+}
+```
+
+##### Error handling implementation
+* In many exception handling schemes, performance is heavily biased against exceptions
+* Swift error handling is more balanced
+  * not table-based unwinding
+  * similar in performance to an explicit if statement

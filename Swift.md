@@ -1,25 +1,24 @@
 #### Style
 * Use `final` where possible
-  * allows compiler to eliminate dynamic dispatch
-  * a `private` declaration allows the compiler to infer the `final` keyword
-* Enable Whole Module Optimization 
-  * Increases visibility from single files to whole modules
-  * Compiler can infer `final` on `internal` declarations
-  * See [Increasing Performance by Reducing Dynamic Dispatch ](https://developer.apple.com/swift/blog/?id=27)
+  * Allows compiler to eliminate dynamic dispatch
+  * Note: a `private` declaration allows the compiler to infer the `final` keyword for methods
 * Prefer `let` over `var` where possible
 * Prefer composition (protocols) over inheritance
 * Prefer value types (`struct`, `enum`) over reference types (`class`)
-  * value types should always implement `Equatable`
+  * Value types should always implement `Equatable`
   * See [WWDC15 Session 414](Value Types)
-* use `guard` instead of `if` to transfer control out of scope if a condition is not met.
+* Use `guard` instead of `if` to transfer control out of scope if a condition is not met.
   * `guard let location = person["location"] else { return }`
-* Use nested type enums instead of string constants
+* Use enums (preferably as nested types) instead of string constants
   * Strongly-typed > Stringly-typed
-  * Centrally located constants
   * Doesn't pollute global namespace
   * Compiler enforces uniqueness of enum cases
   * Allows APIs to be non-failable
   * Refer to examples in [WWDC15 Session 409](Swift in Practice)
+* Enable Whole Module Optimization 
+  * Increases visibility from single files to whole modules
+  * Compiler can infer `final` on `internal` declarations
+  * See [Increasing Performance by Reducing Dynamic Dispatch ](https://developer.apple.com/swift/blog/?id=27)
 
 #### Misc Notes
 * [Unwrapping multiple optionals](http://www.objc.io/blog/2015/02/02/functional-snippet-18-unwrapping-multiple-optionals/)

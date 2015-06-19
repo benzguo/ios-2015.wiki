@@ -102,3 +102,4 @@ lazy var someOtherClosure: Void -> String = {
 * [Protocol-Oriented Programming](Protocol Oriented Programming)
 * [Value Types](Value Types)
 * [Optimizing Swift Performance](Optimizing Swift Performance)
+* [Swift in Practice](Swift in Practice)

@@ -87,3 +87,4 @@ lazy var someOtherClosure: Void -> String = {
 * [Sunset Lake: Swift 2 Error Handling](http://www.sunsetlakesoftware.com/2015/06/12/swift-2-error-handling-practice)
 * [Chris Eidhof: Swift Mirrors and JSON](http://chris.eidhof.nl/posts/swift-mirrors-and-json.html)
 * [Chris Eidhof: Protocol Extensions](https://gist.github.com/chriseidhof/a3b6107c5ed829f6515a)
+* [DVR: swift network testing](https://github.com/venmo/DVR/)

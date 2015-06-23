@@ -29,3 +29,5 @@
   * Useful for seeing all callers
 * Charge to caller
 * Prune subtree
+
+* (not from WWDC) in allocations instrument, turn on "track reference counts"

@@ -1,3 +1,6 @@
+#### Links
+* [Swift Lint](https://github.com/realm/SwiftLint)
+
 #### Misc Notes
 * [Unwrapping multiple optionals](http://www.objc.io/blog/2015/02/02/functional-snippet-18-unwrapping-multiple-optionals/)
     * `if let email = getEmail(), pw = getPw() {`

@@ -1,6 +1,3 @@
-#### Links
-* [Swift Lint](https://github.com/realm/SwiftLint)
-
 #### Misc Notes
 * [Unwrapping multiple optionals](http://www.objc.io/blog/2015/02/02/functional-snippet-18-unwrapping-multiple-optionals/)
     * `if let email = getEmail(), pw = getPw() {`
@@ -91,3 +88,4 @@ lazy var someOtherClosure: Void -> String = {
 * [Chris Eidhof: Swift Mirrors and JSON](http://chris.eidhof.nl/posts/swift-mirrors-and-json.html)
 * [Chris Eidhof: Protocol Extensions](https://gist.github.com/chriseidhof/a3b6107c5ed829f6515a)
 * [DVR: swift network testing](https://github.com/venmo/DVR/)
+* [Swift Lint](https://github.com/realm/SwiftLint)
